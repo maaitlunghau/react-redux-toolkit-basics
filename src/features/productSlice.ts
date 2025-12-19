@@ -1,20 +1,19 @@
 import axios from "axios";
-import { createAsyncThunk, createSlice, isRejectedWithValue } from "@reduxjs/toolkit";
+import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 
 const API_URL: string = "/api/v1/products";
 
 // async middleware to fetch products 
 export const fetchProducts = createAsyncThunk(
     "products/fetchProducts",
-    async () => {
+    async (_, { rejectWithValue }) => {
         try {
             const res = await axios.get(API_URL);
             return res.data.data;
-
         } catch (error) {
-            return isRejectedWithValue(
+            return rejectWithValue(
                 error instanceof Error ? error.message : "Unknown error"
-            )
+            );
         }
     }
 );
