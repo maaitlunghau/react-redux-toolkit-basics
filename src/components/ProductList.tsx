@@ -25,7 +25,7 @@ return (
 
     <table className="table">
         <thead>
-        <tr>
+        <tr className="text-center">
             <th>Id</th>
             <th>Name</th>
             <th>Price</th>
@@ -34,17 +34,25 @@ return (
             <th>Description</th>
         </tr>
         </thead>
-        <tbody>
-        {items.map((product) => (
-            <tr key={product.id}>
-            <td>{product.id || "N/A"}</td>
-            <td>{product.name || "N/A"}</td>
-            <td>{product.price || "N/A"}</td>
-            <td>{product.quantity || "N/A"}</td>
-            <td>{product.status || "N/A"}</td>
-            <td>{product.description || "N/A"}</td>
-            </tr>
-        ))}
+        <tbody className="text-center">
+            {items.length > 0 ? (
+                items.map((product) => (
+                <tr key={product.id}>
+                    <td>{product.id || "N/A"}</td>
+                    <td>{product.name || "N/A"}</td>
+                    <td>{product.price || "N/A"}</td>
+                    <td>{product.quantity || "N/A"}</td>
+                    <td>{product.status || "N/A"}</td>
+                    <td>{product.description || "N/A"}</td>
+                </tr>
+                ))
+            ) : (
+                <tr>
+                    <td className="text-center" colSpan={6}>
+                        No products...
+                    </td>
+                </tr>
+            )}
         </tbody>
     </table>
     </div>
